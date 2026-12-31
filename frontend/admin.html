@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem("crh_proto_theme_v1")||"dusty";}catch(e){}window.addEventListener("message", e => { if (e.data && e.data.crhTheme) document.documentElement.dataset.theme = e.data.crhTheme; });</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — College Resource Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="/static/css/theme.css">
+  <link rel="stylesheet" href="/static/css/admin.css">
+  <link rel="stylesheet" href="/static/css/layout.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="logo" href="/" aria-label="Home">
+      <span class="logo-mark">CRH</span>
+      <span class="logo-text"><strong>College Resource Hub</strong><small>Previous year papers</small></span>
+    </a>
+    <div class="auth-area"><button class="auth-btn" id="logoutBtn" type="button">Logout</button></div>
+  </div>
+</header>
+<main class="page-body">
+<div class="wrap">
+
+  <section class="top">
+    <div>
+      <h1>Admin Dashboard</h1>
+      <p id="who">Loading…</p>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="stat"><div class="lbl">Papers archived</div><div class="val" id="sPapers">—</div></div>
+    <div class="stat"><div class="lbl">Total downloads</div><div class="val" id="sDownloads">—</div></div>
+    <div class="stat"><div class="lbl">Registered users</div><div class="val" id="sUsers">—</div></div>
+    <div class="stat"><div class="lbl">Admins</div><div class="val" id="sAdmins">—</div></div>
+  </section>
+
+  <div class="grid2">
+    <section class="panel">
+      <h2>Upload question paper</h2>
+      <form id="uploadForm">
+        <div class="row2">
+          <div class="fld">
+            <label for="upBranch">Branch</label>
+            <select id="upBranch" required></select>
+          </div>
+          <div class="fld">
+            <label for="upYear">Year of study</label>
+            <select id="upYear" required><option value="">Select branch first</option></select>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="fld">
+            <label for="upSem">Semester</label>
+            <select id="upSem" required><option value="">Select year first</option></select>
+          </div>
+          <div class="fld">
+            <label for="upSubject">Subject</label>
+            <select id="upSubject" required><option value="">Select semester first</option></select>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="fld">
+            <label for="upExam">Exam type</label>
+            <select id="upExam" required>
+              <option value="IAE 1">IAE 1</option>
+              <option value="IAE 2">IAE 2</option>
+              <option value="END SEM">END SEM</option>
+            </select>
+          </div>
+          <div class="fld">
+            <label for="upExamYear">Exam year</label>
+            <select id="upExamYear" required>
+              <option value="2027">2027</option>
+              <option value="2026">2026</option>
+              <option value="2025">2025</option>
+              <option value="2024" selected>2024</option>
+              <option value="2023">2023</option>
+              <option value="2022">2022</option>
+              <option value="2021">2021</option>
+            </select>
+          </div>
+        </div>
+        <div class="fld">
+          <label for="upTitle">Display title (optional)</label>
+          <input type="text" id="upTitle" placeholder="e.g. Data Structures End Sem 2024">
+        </div>
+        <div class="fld">
+          <label>Question paper file</label>
+          <div class="drop" id="dropFile">Click to choose a file (PDF, DOCX, DOC, JPG, PNG)</div>
+          <input type="file" id="upFile" accept=".pdf,.docx,.doc,.png,.jpg,.jpeg" hidden required>
+          <div class="hint" id="fileName">No file chosen</div>
+        </div>
+        <button type="submit" class="btn primary" id="upBtn" style="width:100%;">Upload paper</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Recent uploads</h2>
+        <span class="hint" id="recentCount"></span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Subject</th><th>Exam</th><th>Year</th><th>Downloads</th></tr></thead>
+          <tbody id="recentBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>All archived papers</h2>
+      <input type="search" class="filter" id="filter" placeholder="Filter by subject, branch, exam, year…">
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>ID</th><th>Subject</th><th>Branch · Semester</th><th>Exam</th><th>Year</th><th>Downloads</th><th>Actions</th></tr></thead>
+        <tbody id="recBody"></tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+
+  <script src="/static/js/admin.js" defer></script>
+</main>
+<footer class="site-footer">
+    <div class="sf-grid">
+      <div class="sf-brand">
+        <div class="sf-logo">
+          <span class="logo-mark">CRH</span>
+          <span class="sf-title">College Resource Hub</span>
+        </div>
+        <p>Previous year question papers, student PDF tools and an attendance tracker, built for students and faculty.</p>
+      </div>
+
+      <div class="sf-col">
+        <div class="sf-h">Explore</div>
+        <a class="sf-link" href="/">Question papers</a>
+        <a class="sf-link" href="/">PDF toolkit</a>
+        <a class="sf-link" href="/">Attendance calculator</a>
+      </div>
+
+      <div class="sf-col">
+        <div class="sf-h">Account</div>
+        <a class="sf-link" href="/login">Sign in</a>
+        <p>Students sign in with a college ID or email. Admins manage the archive from their own portal.</p>
+      </div>
+
+      <div class="sf-col">
+        <div class="sf-h">Good to know</div>
+        <p>Each student gets 7 downloads a day. A used download comes back after 7 hours.</p>
+        <p>Attendance below 75% can affect exam eligibility.</p>
+      </div>
+    </div>
+
+    <div class="sf-bottom">
+      <span>© 2026 College Resource Hub · Made for students</span>
+      <a class="sf-top" href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+</body>
+</html>

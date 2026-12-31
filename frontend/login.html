@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem("crh_proto_theme_v1")||"dusty";}catch(e){}</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — College Resource Hub</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  
+
+  <link rel="stylesheet" href="/static/css/theme.css">
+  <link rel="stylesheet" href="/static/css/auth.css">
+  <link rel="stylesheet" href="/static/css/layout.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="logo" href="/" aria-label="Home">
+      <span class="logo-mark">CRH</span>
+      <span class="logo-text"><strong>College Resource Hub</strong><small>Previous year papers</small></span>
+    </a>
+    <nav class="main-nav" aria-label="Main"><a class="hub-tab" href="/">Question Papers</a><a class="hub-tab active" href="/login">Sign in</a><a class="hub-tab" href="/register">Register</a></nav>
+    <div class="auth-area"></div>
+  </div>
+</header>
+<main class="page-body">
+  <div class="card">
+    <div class="head">
+      <h1>College Resource Hub</h1>
+      <p>Previous Year Question Papers</p>
+    </div>
+
+    <div class="body">
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="role">Login As</label>
+          <select id="role">
+            <option value="student">Student</option>
+            <option value="admin">Admin</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="email">College ID / Email</label>
+          <input type="text" id="email" placeholder="Enter your college ID or email" required>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="Enter your password" required>
+        </div>
+
+        <button type="submit" class="btn" id="loginBtn">LOGIN</button>
+      </form>
+
+      <div id="demoAccountsBox" class="demo" style="display:none;">
+        <div class="t">Local Machine Demo Logins</div>
+        <div class="row">
+          <button type="button" class="pill" onclick="fillLogin('admin1@college.edu', 'happy1100', 'admin')">Admin 1 (Anukalp Sharma)</button>
+          <button type="button" class="pill" onclick="fillLogin('admin2@college.edu', 'prachi1100', 'admin')">Admin 2 (Prachi Sharma)</button>
+          <button type="button" class="pill" onclick="fillLogin('admin3@college.edu', 'johara1100', 'admin')">Admin 3 (Johara Shaikh)</button>
+          <button type="button" class="pill" onclick="fillLogin('student@college.edu', 'student123', 'student')">Student</button>
+        </div>
+      </div>
+
+      <div class="foot">
+        Don't have an account? <a href="/register">Create Account</a>
+      </div>
+      <div class="back"><a href="/">← Return to College Resource Hub</a></div>
+    </div>
+  </div>
+
+  
+  <script src="/static/js/login.js" defer></script>
+</main>
+<footer class="site-footer">
+    <div class="sf-grid">
+      <div class="sf-brand">
+        <div class="sf-logo">
+          <span class="logo-mark">CRH</span>
+          <span class="sf-title">College Resource Hub</span>
+        </div>
+        <p>Previous year question papers, student PDF tools and an attendance tracker, built for students and faculty.</p>
+      </div>
+
+      <div class="sf-col">
+        <div class="sf-h">Explore</div>
+        <a class="sf-link" href="/">Question papers</a>
+        <a class="sf-link" href="/">PDF toolkit</a>
+        <a class="sf-link" href="/">Attendance calculator</a>
+      </div>
+
+      <div class="sf-col">
+        <div class="sf-h">Account</div>
+        <a class="sf-link" href="/login">Sign in</a>
+        <p>Students sign in with a college ID or email. Admins manage the archive from their own portal.</p>
+      </div>
+
+      <div class="sf-col">
+        <div class="sf-h">Good to know</div>
+        <p>Each student gets 7 downloads a day. A used download comes back after 7 hours.</p>
+        <p>Attendance below 75% can affect exam eligibility.</p>
+      </div>
+    </div>
+
+    <div class="sf-bottom">
+      <span>© 2026 College Resource Hub · Made for students</span>
+      <a class="sf-top" href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+</body>
+</html>

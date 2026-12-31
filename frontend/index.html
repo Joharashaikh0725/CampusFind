@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>College Resource Hub — Question Paper Archive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.9/pdf-lib.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div id="spotlight" aria-hidden="true"></div>
+<!-- ============ LOGIN (shown first) ============ -->
+<header class="topbar" id="loginNav">
+  <div class="topbar-in">
+    <a class="logo" href="#" aria-label="Home" id="logoLink"><span class="logo-mark" id="logoMark">CRH</span>
+      <span class="logo-text"><strong id="brandName">College Resource Hub</strong><small>Previous year papers</small></span></a>
+    <nav class="main-nav" aria-label="Account">
+      <button class="hub-tab active" id="navSignIn" type="button">Sign in</button>
+      <button class="hub-tab" id="navRegister" type="button">Register</button>
+    </nav>
+  </div>
+</header>
+<div id="loginScreen">
+  <div class="login-card">
+    <div class="login-head">
+      <div class="login-title">College Resource Hub</div>
+      <div class="login-sub">Previous Year Question Papers</div>
+    </div>
+    <div class="auth-tabs" role="tablist">
+      <button type="button" class="atab active" id="tabLogin" role="tab" aria-selected="true">Login</button>
+      <button type="button" class="atab" id="tabRegister" role="tab" aria-selected="false">Register</button>
+    </div>
+    <form id="loginForm" class="login-body" novalidate>
+      <div class="fld">
+        <label for="loginId">College ID or email</label>
+        <input id="loginId" type="text" autocomplete="username" placeholder="e.g. STU202401 or you@college.edu" required>
+      </div>
+      <div class="fld">
+        <label for="loginPwd">Password</label>
+        <input id="loginPwd" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+      </div>
+      <p class="login-err" id="loginErr" role="alert"></p>
+      <button class="login-btn" type="submit">Sign in</button>
+    </form>
+    <form id="registerForm" class="login-body" novalidate hidden>
+      <div class="fld">
+        <label for="regName">Full name</label>
+        <input id="regName" type="text" autocomplete="name" placeholder="e.g. Aditi Sharma" required>
+      </div>
+      <div class="fld">
+        <label for="regCollege">College name</label>
+        <input id="regCollege" type="text" placeholder="e.g. Shri Ram College of Engineering" required>
+      </div>
+      <div class="ap-row">
+        <div class="fld">
+          <label for="regCollegeId">College ID</label>
+          <input id="regCollegeId" type="text" placeholder="e.g. STU202499" required>
+        </div>
+        <div class="fld">
+          <label for="regBranch">Branch</label>
+          <select id="regBranch" required></select>
+        </div>
+      </div>
+      <div class="fld">
+        <label for="regEmail">College email</label>
+        <input id="regEmail" type="email" autocomplete="email" placeholder="you@college.edu" required>
+      </div>
+      <div class="ap-row">
+        <div class="fld">
+          <label for="regPwd">Password</label>
+          <input id="regPwd" type="password" autocomplete="new-password" placeholder="At least 6 characters" required>
+        </div>
+        <div class="fld">
+          <label for="regConfirm">Confirm password</label>
+          <input id="regConfirm" type="password" autocomplete="new-password" placeholder="Re-type password" required>
+        </div>
+      </div>
+      <p class="login-err" id="regErr" role="alert"></p>
+      <button class="login-btn" type="submit">Create account</button>
+    </form>
+    <p class="login-foot" id="loginFoot">New student? Tap <strong>Register</strong> above to create an account.</p>
+  </div>
+</div>
+
+<div id="adminPortal"><iframe id="adminFrame" title="Admin dashboard"></iframe></div>
+<div class="app">
+
+  <header class="topbar">
+    <div class="topbar-in">
+      <button class="logo" type="button" id="logoHome" aria-label="Go to question papers">
+        <span class="logo-mark">CRH</span>
+        <span class="logo-text">
+          <strong>College Resource Hub</strong>
+          <small>Previous year papers</small>
+        </span>
+      </button>
+
+      <nav class="main-nav" aria-label="Main">
+        <button class="hub-tab active" type="button" data-tab="archive">Question Papers</button>
+        <button class="hub-tab" type="button" data-tab="tools">PDF Toolkit</button>
+        <button class="hub-tab" type="button" data-tab="attend">Attendance</button>
+        <button class="hub-tab" type="button" data-tab="profile" id="tabProfile" hidden>My profile</button>
+      </nav>
+
+      <div class="auth-area">
+        <div id="authUser" style="display:none; align-items:center; gap:8px;">
+          <span class="who" id="whoName"></span>
+          <button class="auth-btn" type="button" id="logoutBtn">Logout</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" aria-label="Welcome">
+    <div class="hero-cards" aria-hidden="true">
+      <div class="hcard c1" style="--r:-9deg"><small>Data Structures</small><b>END SEM 2024</b></div>
+      <div class="hcard c2" style="--r:-2deg"><small>DBMS</small><b>IAE 1 · 2025</b></div>
+      <div class="hcard c3" style="--r:7deg"><small>Operating Systems</small><b>IAE 2 · 2024</b></div>
+    </div>
+    <div class="hero-in">
+      <div class="hero-text">
+        <div class="hero-kicker">Welcome</div>
+        <h2 class="hero-title" id="heroName">Find your question papers</h2>
+        <p class="hero-sub">Browse previous year papers by branch, semester and subject. Use the student tools and track your attendance in one place.</p>
+        <p class="hero-hint" id="heroHint" hidden></p>
+        <div class="hero-chips">
+          <button class="hero-chip" type="button" data-goto="archive">Browse papers</button>
+          <button class="hero-chip" type="button" data-goto="attend">Attendance</button>
+          <button class="hero-chip" type="button" data-goto="tools">PDF tools</button>
+          <button class="hero-chip" type="button" data-goto="profile">My profile</button>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="hstat hstat-ring">
+          <div class="cred-ring" id="credRing"><span class="hv" id="heroCredits">7/7</span></div>
+          <div class="hl">Download credits today</div>
+        </div>
+        <div class="hstat"><div class="hv">7</div><div class="hl">Branches</div></div>
+        <div class="hstat"><div class="hv">3</div><div class="hl">Student tools</div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="panel active" id="panelArchive">
+  <nav class="site-nav" aria-label="Breadcrumb">
+    <button class="back-btn" id="backBtn" type="button">← Back</button>
+    <div class="crumbs" id="crumbs"></div>
+  </nav>
+
+  <main class="site-body">
+    <div class="section-head">
+      <h1 class="section-title" id="sectionTitle"></h1>
+      <p class="section-hint" id="sectionHint"></p>
+    </div>
+    <div id="content"></div>
+  </main>
+
+  </div>
+
+  <div class="panel" id="panelTools">
+    <div class="site-body">
+      <div class="section-title">Student PDF Toolkit</div>
+      <div class="sub-title">Fast, in-browser utilities for your study material. Files never leave your device.</div>
+      <div class="tools-grid">
+        <button class="sub-tab active" data-sub="merge">Merge PDFs</button>
+        <button class="sub-tab" data-sub="photo">Photo to PDF</button>
+        <button class="sub-tab" data-sub="text">Text to PDF</button>
+      </div>
+
+      <div class="pane active" id="paneMerge">
+        <p class="note">Combine two or more PDFs into one, in the order shown.</p>
+        <div class="drop" id="mergeDrop">Click to choose PDF files</div>
+        <input type="file" id="mergeInput" accept=".pdf" multiple hidden>
+        <div class="list" id="mergeList"></div>
+        <div class="fld"><label for="mergeName">Output file name</label><input id="mergeName" value="Merged_Study_Notes.pdf"></div>
+        <button class="btn-full" id="mergeRun">Merge &amp; Download</button>
+      </div>
+
+      <div class="pane" id="panePhoto">
+        <p class="note">Turn photos of notes or question papers into one A4 PDF, in the order shown.</p>
+        <div class="drop" id="photoDrop">Click to choose photos (JPG, PNG)</div>
+        <input type="file" id="photoInput" accept="image/*" multiple hidden>
+        <div class="photo-thumbs" id="photoThumbs"></div>
+        <div class="fld"><label for="photoName">Output file name</label><input id="photoName" value="Notes_Scans.pdf"></div>
+        <button class="btn-full" id="photoRun">Convert &amp; Download</button>
+      </div>
+
+      <div class="pane" id="paneText">
+        <p class="note">Type or paste your notes and download them as a clean PDF.</p>
+        <div class="row2">
+          <div class="fld"><label for="textTitle">Title</label><input id="textTitle" value="Lecture Notes Summary"></div>
+          <div class="fld"><label for="textAuthor">Author</label><input id="textAuthor" value="Student"></div>
+        </div>
+        <div class="fld"><label for="textBody">Content</label><textarea id="textBody" placeholder="Type or paste your notes here..."></textarea></div>
+        <button class="btn-full" id="textRun">Generate PDF &amp; Download</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" id="panelAttend">
+    <div class="site-body">
+
+      <!-- ===== Screen 1: all subjects + combined log ===== -->
+      <div id="attList">
+        <div class="att-head">
+          <div>
+            <div class="section-title">Attendance</div>
+            <div class="sub-title">Add a subject, then tap it to mark lectures and see its attendance circle.</div>
+          </div>
+          <button class="btn-sm fill" type="button" id="addSubjBtn">+ Add subject</button>
+        </div>
+
+        <div class="target-row">
+          <label for="aTarget">Required attendance</label>
+          <input type="range" id="aTarget" min="50" max="95" value="75">
+          <span class="tv" id="aTargetVal">75%</span>
+        </div>
+
+        <div class="subj-grid" id="subjGrid"></div>
+        <div class="subj-empty" id="subjEmpty">No subjects yet. Tap <strong>+ Add subject</strong> to start.</div>
+
+        
+      </div>
+
+      <!-- ===== Screen 2: one subject ===== -->
+      <div id="attDetail" hidden>
+        <button class="back-link" type="button" id="attBack">← All subjects</button>
+
+        <section class="detail-grid">
+          <div class="big-ring" id="bigRing">
+            <svg viewBox="0 0 220 220" aria-hidden="true">
+              <circle class="mb" cx="110" cy="110" r="90"></circle>
+              <circle class="mf" id="dRingBar" cx="110" cy="110" r="90"></circle>
+            </svg>
+            <div class="big-val"><span id="dVal">0%</span><small id="dCap">0 of 0</small></div>
+          </div>
+
+          <div class="detail-side">
+            <div class="dname-row">
+              <div class="dname" id="dName"></div>
+              <span class="sc-pill idle" id="dPill">No lectures</span>
+            </div>
+            <div class="dhint" id="dHint"></div>
+            <div class="mark-btns">
+              <button type="button" class="present" id="dPresent">+ Present</button>
+              <button type="button" class="absent" id="dAbsent">− Absent</button>
+            </div>
+            <div class="dfoot">
+              <span id="dTargetTxt"></span>
+              <button type="button" class="del-subj" id="dDelete">Delete subject</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="log-panel">
+          <div class="log-head"><h3>Log for this subject</h3><span class="log-sub" id="dLogCount"></span></div>
+          <div id="dLog"></div>
+        </section>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="modal-bg" id="subjModal" role="dialog" aria-modal="true" aria-labelledby="subjTitle">
+    <div class="modal">
+      <button class="x" type="button" id="subjClose" aria-label="Close">&times;</button>
+      <h2 id="subjTitle">Add subject</h2>
+      <p class="sub">Pick from your curriculum or type your own. Optional: add lectures you already attended.</p>
+      <datalist id="subjList"></datalist>
+      <form id="subjForm" novalidate>
+        <div class="fld">
+          <label for="subjName">Subject name</label>
+          <input id="subjName" list="subjList" placeholder="e.g. Data Structures" autocomplete="off" required>
+        </div>
+        <div class="row2">
+          <div class="fld"><label for="subjAtt">Already attended (optional)</label><input id="subjAtt" type="number" min="0" value="0"></div>
+          <div class="fld"><label for="subjTot">Already conducted (optional)</label><input id="subjTot" type="number" min="0" value="0"></div>
+        </div>
+        <p class="login-err" id="subjErr" role="alert"></p>
+        <button class="login-btn" type="submit">Add subject</button>
+      </form>
+    </div>
+  </div>
+  </div>
+
+  
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+
+
+  
+
+
+<button class="theme-fab" id="themeFab" type="button" aria-label="Choose a colour theme" ><span class="fab-ico" aria-hidden="true">🎨</span> <span id="themeName">Dusty Pink</span></button>
+
+<div class="panel" id="panelProfile">
+  <div class="site-body">
+    <div class="section-title">My profile</div>
+    <div class="sub-title">Change the details you gave at registration. Your password is changed only if you fill the password fields.</div>
+    <form id="profileForm" class="profile-card" novalidate>
+      <div class="row2">
+        <div class="fld"><label for="pfName">Full name</label><input id="pfName" type="text" required></div>
+        <div class="fld"><label for="pfCollege">College name</label><input id="pfCollege" type="text" required></div>
+      </div>
+      <div class="row2">
+        <div class="fld"><label for="pfCollegeId">College ID</label><input id="pfCollegeId" type="text" required></div>
+        <div class="fld"><label for="pfBranch">Branch</label><select id="pfBranch" required></select></div>
+      </div>
+      <div class="fld"><label for="pfEmail">College email</label><input id="pfEmail" type="email" required></div>
+      <h3 class="pf-sub">Change password (optional)</h3>
+      <div class="fld"><label for="pfCurPwd">Current password</label><input id="pfCurPwd" type="password" autocomplete="current-password"></div>
+      <div class="row2">
+        <div class="fld"><label for="pfNewPwd">New password</label><input id="pfNewPwd" type="password" autocomplete="new-password" placeholder="At least 6 characters"></div>
+        <div class="fld"><label for="pfConfirmPwd">Confirm new password</label><input id="pfConfirmPwd" type="password" autocomplete="new-password"></div>
+      </div>
+      <p class="login-err" id="pfErr" role="alert"></p>
+      <p class="pf-ok" id="pfOk" role="status"></p>
+      <button class="login-btn" type="submit">Save changes</button>
+    </form>
+  </div>
+</div>
+
+<footer class="site-footer">
+    <div class="sf-grid">
+      <div class="sf-brand">
+        <div class="sf-logo">
+          <span class="logo-mark">CRH</span>
+          <span class="sf-title">College Resource Hub</span>
+        </div>
+        <p>Previous year question papers, student PDF tools and an attendance tracker, built for students and faculty.</p>
+      </div>
+
+      <div class="sf-col">
+        <div class="sf-h">Explore</div>
+        <button class="sf-link" type="button" data-goto="archive">Question papers</button>
+        <button class="sf-link" type="button" data-goto="tools">PDF toolkit</button>
+        <button class="sf-link" type="button" data-goto="attend">Attendance calculator</button>
+      </div>
+
+      <div class="sf-col">
+        <div class="sf-h">Account</div>
+        <button class="sf-link" type="button" id="sfLogout">Sign out</button>
+        <p>Students sign in with a college ID or email. Admins manage the archive from their own portal.</p>
+      </div>
+
+      <div class="sf-col">
+        <div class="sf-h">Good to know</div>
+        <p>Each student gets 7 downloads a day. A used download comes back after 7 hours.</p>
+        <p>Attendance below 75% can affect exam eligibility.</p>
+      </div>
+    </div>
+
+    <div class="sf-bottom">
+      <span>© 2026 College Resource Hub · Made for students</span>
+      <button class="sf-top" type="button" id="sfTop">Back to top ↑</button>
+    </div>
+  </footer>
+  <script src="/static/js/app.js" defer></script>
+</body>
+</html>
